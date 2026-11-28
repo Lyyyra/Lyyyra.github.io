@@ -97,6 +97,7 @@
 .work-figures figure a{display:flex;flex:1;flex-direction:column;min-height:0;background:#e9eeec;color:#d7e7e9}
 .work-figures img{box-sizing:border-box;padding:clamp(10px,1.25vw,18px);background:#e9eeec}
 .work-figures.research-figures.pair img{aspect-ratio:4/3;object-fit:contain}
+.work-figures.thesis-lead{max-width:780px}
 .work-figures figure a span{margin-top:auto;padding:9px 18px;background:#25404e;color:#c6e1f0;text-align:right;font-size:.82rem;letter-spacing:.02em}
 .work-figures figcaption{display:flex;align-items:center;min-height:46px;box-sizing:border-box;padding:13px 18px 17px;border-top:1px solid #47616d;background:#1d3441;color:#e0ebed;font-size:.91rem;line-height:1.45}
 .work-figures figure a:hover span,.work-figures figure a:focus-visible span{background:#31566b;color:#fff}
