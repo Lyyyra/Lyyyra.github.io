@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152026">
+  <title>Play UNBOUND — Lyra Huang</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#101921;color:#d4eef8;font-family:Arial,sans-serif}
+    .player{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}
+    .game{width:min(calc(100vh - 310px),100%,520px);aspect-ratio:1;background:#1d2b53;border:1px solid #6a97c0;box-shadow:0 16px 55px #0007}
+    canvas{display:block;width:100%;height:100%;image-rendering:pixelated;outline:none}
+    canvas:focus-visible{outline:3px solid #fff1e8;outline-offset:5px}
+    .instructions{width:min(75vh,100%,520px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;line-height:1.45}
+    .instructions p{margin:0;max-width:330px}
+    .controls{width:min(75vh,100%,520px);display:flex;flex-wrap:wrap;gap:8px}
+    button{border:1px solid #6a97c0;background:#1d3d59;color:#d4eef8;padding:11px 16px;font:inherit;cursor:pointer;touch-action:none}
+    button:hover,button:focus-visible{background:#6a97c0;color:#101921}
+    .controls button{flex:1 1 110px;font-size:14px;font-weight:600}
+    .music{font-size:13px;white-space:nowrap}
+    .credit{color:#9ab8cc;font-size:12px;margin:0;text-align:center}
+    @media(max-width:600px){.player{justify-content:flex-start}.game,.instructions,.controls{width:min(calc(100vh - 310px),100%)}.controls button{flex-basis:40%}}
+  </style>
+</head>
+<body>
+  <main class="player">
+    <div class="game"><canvas id="game" width="128" height="128" tabindex="0" role="img" aria-label="UNBOUND orbital puzzle game"></canvas></div>
+    <div class="instructions"><p><strong>Keyboard:</strong> ↓ start or continue · ↑ restart · X prograde burn · Z retrograde burn. Click the game to focus it.</p><button id="audio-toggle" class="music" type="button" aria-pressed="false">Music off</button></div>
+    <div class="controls" aria-label="Touch game controls"><button type="button" data-button="3">↓ Start / Continue</button><button type="button" data-button="2">↑ Restart</button><button type="button" data-button="5">X · Prograde</button><button type="button" data-button="4">Z · Retrograde</button></div>
+    <p class="credit">A browser adaptation of Lyra Huang's PICO-8 game. Three missions, one finite Δv budget.</p>
+  </main>
+  <audio id="music" src="./bgm.wav" loop preload="none"></audio>
+  <script src="./game.js" defer></script>
+</body>
+</html>

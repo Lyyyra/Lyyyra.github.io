@@ -103,6 +103,10 @@
 .work-figures figure a:hover span,.work-figures figure a:focus-visible span{background:#31566b;color:#fff}
 .work-figures.interactive-figures img{background:#1d3441;padding:0}
 .card-image.belie img{object-fit:cover;padding:0}
+.card-image.unbound{background:#1d2b53}
+.card-image.unbound img{object-fit:cover;padding:0}
+.unbound-frame{max-width:920px;height:clamp(620px,74vh,760px);min-height:0;aspect-ratio:auto;background:#101921}
+@media(max-width:650px){.unbound-frame{height:670px}}
 .prototype-phones figure{display:flex;flex-direction:column;gap:12px}
 .prototype-phones figcaption{padding:0 2px;color:#d7e8ee;line-height:1.45}
 @media(max-width:650px){.work-figures{margin-top:27px}.work-figures + .work-figures{margin-top:18px}.work-figures.research-figures.pair img{aspect-ratio:auto}.work-figures figcaption{min-height:0}}
