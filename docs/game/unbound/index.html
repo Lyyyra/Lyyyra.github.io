@@ -44,7 +44,6 @@
     </div>
     <p class="credit">Original PICO-8 cartridge played with <a href="https://github.com/jtothebell/fake-08" target="_blank" rel="noopener noreferrer">FAKE-08</a> · <a href="LICENSE-FAKE08">Engine license</a> · <a href="LICENSE-ROGUEWAKE">Web build license</a></p>
   </main>
-  <audio id="music" src="bgm.wav" loop preload="none"></audio>
   <script>
     var statusEl = document.getElementById('status');
     var Module = {
@@ -89,16 +88,25 @@
       button.addEventListener('pointercancel', release);
       button.addEventListener('lostpointercapture', release);
     });
-    document.getElementById('audio-toggle').addEventListener('click', async function() {
-      var audio = document.getElementById('music');
-      if (audio.paused) {
-        await audio.play();
-        this.textContent = 'Music on';
-        this.setAttribute('aria-pressed', 'true');
-      } else {
-        audio.pause();
-        this.textContent = 'Music off';
-        this.setAttribute('aria-pressed', 'false');
+    var musicButton = document.getElementById('audio-toggle');
+    function showMusicState(enabled) {
+      musicButton.textContent = enabled ? 'Music on' : 'Music off';
+      musicButton.setAttribute('aria-pressed', String(enabled));
+    }
+    function sendMusicKey(type) {
+      var event = new KeyboardEvent(type, {key: 'ArrowLeft', code: 'ArrowLeft', bubbles: true});
+      Object.defineProperty(event, 'keyCode', {get: function() { return 37; }});
+      Object.defineProperty(event, 'which', {get: function() { return 37; }});
+      window.dispatchEvent(event);
+    }
+    musicButton.addEventListener('click', function() {
+      showMusicState(this.getAttribute('aria-pressed') !== 'true');
+      sendMusicKey('keydown');
+      setTimeout(function() { sendMusicKey('keyup'); }, 80);
+    });
+    window.addEventListener('keydown', function(event) {
+      if (event.isTrusted && event.key === 'ArrowLeft' && !event.repeat) {
+        showMusicState(musicButton.getAttribute('aria-pressed') !== 'true');
       }
     });
   </script>
